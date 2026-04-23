@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Cargowings · Грузоперевозки Кыргызстан–Россия</title>
+    <!-- Font Awesome (иконки) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #ffffff;
+            color: #181e4b;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        /* Анимации появления */
+        @keyframes fadeInUp {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        .animate {
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        .fadeInUp { animation-name: fadeInUp; animation-duration: 0.8s; }
+        .fadeIn { animation-name: fadeIn; animation-duration: 1s; }
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+
+        /* Общие стили */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+            line-height: 1.2;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #0c71f1;
+            color: #fff;
+            padding: 14px 32px;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 4px 12px rgba(12,113,241,0.3);
+        }
+
+        .btn:hover {
+            background-color: #0a5ec9;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(12,113,241,0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #0c71f1;
+            color: #0c71f1;
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: #0c71f1;
+            color: #fff;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #0c71f1;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            color: #0c71f1;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            font-weight: 500;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #181e4b;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #0c71f1;
+        }
+
+        .contact-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .contact-header a {
+            color: #181e4b;
+            font-size: 1.3rem;
+            transition: color 0.2s;
+        }
+
+        .contact-header a:hover {
+            color: #0c71f1;
+        }
+
+        /* Hero секция */
+        .hero {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .hero-content {
+            flex: 1 1 400px;
+        }
+
+        .hero-content .subhead {
+            display: inline-block;
+            background: #e7effa;
+            color: #0c71f1;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 span {
+            color: #0c71f1;
+        }
+
+        .hero-content p {
+            color: #5e6282;
+            margin-bottom: 32px;
+            font-size: 1.1rem;
+        }
+
+        .hero-image {
+            flex: 1 1 400px;
+            text-align: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            transition: transform 0.5s ease;
+        }
+
+        .hero-image img:hover {
+            transform: scale(1.02);
+        }
+
+        /* Статистика */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .stat-card {
+            background: #0b1838;
+            color: white;
+            padding: 30px 20px;
+            border-radius: 20px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* О компании */
+        .about {
+            background: #f8faff;
+            border-radius: 40px;
+            padding: 60px 40px;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-text p {
+            color: #5e6282;
+            margin-bottom: 20px;
+        }
+
+        .about-image img {
+            max-width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        /* Услуги */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .service-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(12,113,241,0.1);
+            border-color: #0c71f1;
+        }
+
+        .service-card i {
+            font-size: 2.8rem;
+            color: #0c71f1;
+            margin-bottom: 20px;
+        }
+
+        .service-card h4 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+
+        /* Контакты */
+        .contact-section {
+            background: #0b1838;
+            color: white;
+            border-radius: 40px;
+            padding: 50px;
+            text-align: center;
+        }
+
+        .contact-flex {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px 60px;
+            margin-top: 40px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.2rem;
+        }
+
+        .contact-item i {
+            font-size: 2rem;
+            color: #0c71f1;
+            background: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s;
+        }
+
+        .contact-item:hover i {
+            transform: scale(1.1);
+        }
+
+        .contact-item a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .contact-item a:hover {
+            color: #0c71f1;
+        }
+
+        /* Клиенты */
+        .clients {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 40px 60px;
+            margin-top: 40px;
+        }
+
+        .client-logo {
+            filter: grayscale(100%);
+            opacity: 0.7;
+            transition: all 0.3s;
+            max-height: 60px;
+        }
+
+        .client-logo:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: #5e6282;
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .nav-links {
+                gap: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .contact-flex {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        /* Кнопка "Связаться" в hero */
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-box"></i>
+                <span>Cargowings</span>
+            </div>
+            <div class="nav-links">
+                <a href="#about">О нас</a>
+                <a href="#services">Услуги</a>
+                <a href="#stats">Достижения</a>
+                <a href="#contacts">Контакты</a>
+            </div>
+            <div class="contact-header">
+                <a href="tel:+996558398966"><i class="fas fa-phone-alt"></i></a>
+                <a href="https://wa.me/996997552755" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://www.instagram.com/cargowings.kg" target="_blank"><i class="fab fa-instagram"></i></a>
+            </div>
+        </header>
+    </div>
+
+    <!-- Hero секция -->
+    <section>
+        <div class="container">
+            <div class="hero">
+                <div class="hero-content animate fadeInUp">
+                    <span class="subhead">🚚 Мы доставляем ваше доверие!</span>
+                    <h1>Cargowings — <span>качество</span> и <span>надёжность</span> в каждой доставке</h1>
+                    <p>Профессиональные грузоперевозки между Кыргызстаном и Россией. Авто и авиаперевозки, полный комплекс логистических услуг.</p>
+                    <div class="hero-buttons">
+                        <a href="#contacts" class="btn">Связаться с нами</a>
+                        <a href="#services" class="btn btn-outline">Наши услуги</a>
+                    </div>
+                </div>
+                <div class="hero-image animate fadeIn delay-1">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='400' viewBox='0 0 500 400'%3E%3Crect width='500' height='400' fill='%23f0f4ff'/%3E%3Cpath d='M100,200 L400,200 L350,150 L150,150 Z' fill='%230c71f1' opacity='0.8'/%3E%3Ccircle cx='250' cy='180' r='30' fill='%23ffffff'/%3E%3Crect x='180' y='210' width='140' height='80' fill='%23181e4b'/%3E%3Ccircle cx='210' cy='250' r='20' fill='%23ffffff'/%3E%3Ccircle cx='290' cy='250' r='20' fill='%23ffffff'/%3E%3Ctext x='250' y='350' font-family='Arial' font-size='24' fill='%23181e4b' text-anchor='middle' font-weight='bold'%3ECargowings%3C/text%3E%3C/svg%3E" alt="Cargowings truck">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Статистика -->
+    <section id="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card animate fadeInUp delay-1">
+                    <div class="stat-number">15 000+</div>
+                    <div class="stat-label">Довольных клиентов</div>
+                </div>
+                <div class="stat-card animate fadeInUp delay-2">
+                    <div class="stat-number">10 лет</div>
+                    <div class="stat-label">Опыта работы</div>
+                </div>
+                <div class="stat-card animate fadeInUp delay-3">
+                    <div class="stat-number">5000+</div>
+                    <div class="stat-label">Успешных рейсов</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- О компании -->
+    <section id="about">
+        <div class="container about animate fadeInUp">
+            <div class="about-grid">
+                <div class="about-text">
+                    <h2>О компании Cargowings</h2>
+                    <p>Cargowings — ваш надёжный партнёр в сфере международных грузоперевозок. Мы специализируемся на транспортировке грузов между Кыргызстаном и Российской Федерацией, предлагая высококачественные логистические решения.</p>
+                    <p>Наш опыт и профессионализм позволяют нам гарантировать безопасность и оперативность доставки, удовлетворяя потребности клиентов любого масштаба. Доверяя нам свой груз, вы выбираете качество и надёжность в каждой доставке.</p>
+                    <p>Мы работаем как с частными лицами, так и с крупными компаниями, обеспечивая полный спектр услуг: от приёма груза до его вручения получателю.</p>
+                </div>
+                <div class="about-image">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='350' viewBox='0 0 500 350'%3E%3Crect width='500' height='350' fill='%23e7effa'/%3E%3Cpath d='M50,200 L450,200 L400,150 L100,150 Z' fill='%230c71f1'/%3E%3Crect x='150' y='210' width='200' height='90' fill='%23181e4b'/%3E%3Ccircle cx='180' cy='255' r='18' fill='%23ffffff'/%3E%3Ccircle cx='320' cy='255' r='18' fill='%23ffffff'/%3E%3Ctext x='250' y='330' font-family='Arial' font-size='22' fill='%23181e4b' text-anchor='middle' font-weight='bold'%3EМеждународные перевозки%3C/text%3E%3C/svg%3E" alt="О компании">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Услуги -->
+    <section id="services">
+        <div class="container">
+            <h2 class="animate fadeInUp">Наши услуги</h2>
+            <div class="services-grid">
+                <div class="service-card animate fadeInUp delay-1">
+                    <i class="fas fa-truck"></i>
+                    <h4>Автоперевозки</h4>
+                    <p>Грузоперевозки автомобильным транспортом по маршрутам Кыргызстан–Россия. Гибкие тарифы и срочная доставка.</p>
+                </div>
+                <div class="service-card animate fadeInUp delay-2">
+                    <i class="fas fa-plane"></i>
+                    <h4>Авиаперевозки</h4>
+                    <p>Быстрая доставка грузов авиатранспортом. Оптимальные сроки и полный контроль на всех этапах.</p>
+                </div>
+                <div class="service-card animate fadeInUp delay-3">
+                    <i class="fas fa-boxes"></i>
+                    <h4>Сборные грузы</h4>
+                    <p>Консолидация и отправка сборных грузов. Экономичное решение для небольших партий товаров.</p>
+                </div>
+                <div class="service-card animate fadeInUp">
+                    <i class="fas fa-warehouse"></i>
+                    <h4>Складские услуги</h4>
+                    <p>Ответственное хранение, упаковка и маркировка грузов на современных складах.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Клиенты -->
+    <section>
+        <div class="container">
+            <h2 class="animate fadeInUp" style="text-align:center;">Нам доверяют</h2>
+            <div class="clients animate fadeIn delay-2">
+                <!-- Просто визуальные логотипы (placeholder) -->
+                <div class="client-logo"><i class="fas fa-building" style="font-size:3rem; color:#181e4b;"></i> СтройГарант</div>
+                <div class="client-logo"><i class="fas fa-industry" style="font-size:3rem; color:#181e4b;"></i> ТехноПром</div>
+                <div class="client-logo"><i class="fas fa-shopping-cart" style="font-size:3rem; color:#181e4b;"></i> Market KG</div>
+                <div class="client-logo"><i class="fas fa-chart-line" style="font-size:3rem; color:#181e4b;"></i> LogiTrans</div>
+                <div class="client-logo"><i class="fas fa-globe" style="font-size:3rem; color:#181e4b;"></i> GlobalTrade</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contacts">
+        <div class="container contact-section animate fadeInUp">
+            <h2 style="color:white;">Свяжитесь с нами</h2>
+            <p style="color:rgba(255,255,255,0.8); max-width:600px; margin:0 auto;">Мы всегда на связи. Выберите удобный способ или позвоните напрямую.</p>
+            <div class="contact-flex">
+                <div class="contact-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <div>
+                        <div style="opacity:0.7; font-size:0.9rem;">Телефон</div>
+                        <a href="tel:+996558398966">+996 558 398 966</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-whatsapp"></i>
+                    <div>
+                        <div style="opacity:0.7; font-size:0.9rem;">WhatsApp</div>
+                        <a href="https://wa.me/996997552755" target="_blank">+996 997 552 755</a><br>
+                        <a href="https://wa.me/996501552755" target="_blank">+996 501 552 755</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-instagram"></i>
+                    <div>
+                        <div style="opacity:0.7; font-size:0.9rem;">Instagram</div>
+                        <a href="https://www.instagram.com/cargowings.kg" target="_blank">@cargowings.kg</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <div style="opacity:0.7; font-size:0.9rem;">Email</div>
+                        <a href="mailto:info@cargowings.kg">info@cargowings.kg</a>
+                    </div>
+                </div>
+            </div>
+            <div style="margin-top: 40px;">
+                <a href="https://wa.me/996997552755" class="btn" style="background:#25D366;">Написать в WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>© 2025 Cargowings. Все права защищены. Перевозки с заботой о вашем грузе.</p>
+        </div>
+    </footer>
+
+    <!-- Скрипт для плавного якорного перехода и анимаций -->
+    <script>
+        (function() {
+            // Плавный скролл
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    if (href === "#") return;
+                    const target = document.querySelector(href);
+                    if (target) {
+                        e.preventDefault();
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+
+            // Анимация при скролле: если элемент с классом .animate попадает в видимость, добавляем класс для запуска (уже прописаны через animation при загрузке, но можно усилить)
+            // Но на случай если блоки не были видны сразу, добавим наблюдатель.
+            const animatedElements = document.querySelectorAll('.animate');
+            if (animatedElements.length) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            // Анимация уже задана через CSS, просто оставляем
+                        }
+                    });
+                }, { threshold: 0.2 });
+                animatedElements.forEach(el => observer.observe(el));
+            }
+        })();
+    </script>
+    <!-- Дополнительные стили для улучшения адаптивности -->
+    <style>
+        @media (max-width: 480px) {
+            h2 { font-size: 2rem; }
+            .hero-content h1 { font-size: 2rem; }
+            .btn { padding: 12px 24px; }
+            .contact-item { flex-direction: column; align-items: flex-start; gap: 5px; }
+        }
+    </style>
+</body>
+</html>
